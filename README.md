@@ -1,8 +1,39 @@
-# Use Github Actions to compile Custom Recovery
+# Boston SHRP Builder
 ```
-Supports TWRP, OrangeFox, PBRP & SHRP compilation and production
+GitHub Actions custom-recovery builder with a Motorola Moto G Stylus 5G 2024 (codename `boston`) preset.
+Supports TWRP, SHRP/Reborn, PBRP, and OrangeFox-style workflows.
 ```
+
 ---
+
+## Boston SHRP preset
+
+The default workflow targets:
+
+| Setting | Boston value |
+| --- | --- |
+| Recovery | `SHRP-Reborn` |
+| Manifest | `https://github.com/SHRP-Reborn/manifest.git` |
+| Manifest branch | `shrp-12.1` |
+| Device tree | `https://github.com/PizzaG/android_device_motorola_boston` |
+| Device tree branch | `TWRP` |
+| Device path | `device/motorola/boston` |
+| Device name | `boston` |
+| Makefile | `twrp_boston` |
+| Target partition | `vendor_boot` |
+
+The SHRP configuration adds dark portrait mode, `A/B` recovery flags, Express mode, 1080x2400 density, 60 FPS, and status-bar padding for the futuristic Boston dashboard. The generated `BoardConfigSHRP.mk` is isolated from the upstream device tree and included by `BoardConfig.mk`.
+
+## Advanced controls
+
+- **RECOVERY_TYPE**: Select SHRP, SHRP-Reborn, TWRP, or PBRP.
+- **MANIFEST_URL**: Override the recovery source manifest.
+- **MANIFEST_BRANCH**: Select the source branch.
+- **DEVICE_MAKEFILE**: Override an alternate product makefile.
+- **SHRP_MAINTAINER**: Set the dashboard maintainer name.
+- **OPTIONAL_FLAGS**: Add shell exports or build variables.
+- **RELEASE_NAME**: Customize the GitHub release title.
+- **BUILD_TARGET**: Build `boot`, `recovery`, or `vendor_boot` images.
 
 ## Release Notes
 ```
@@ -83,6 +114,8 @@ Supports TWRP, OrangeFox, PBRP & SHRP compilation and production
 
 | Name | Description | Example |
 | ------------ | -------------------- | ------------ |
+| `RECOVERY_TYPE` | Recovery project to build | `SHRP-Reborn` |
+| `MANIFEST_URL` | Recovery source manifest | `https://github.com/SHRP-Reborn/manifest.git` |
 | `MANIFEST_BRANCH` | Source branch | 12.1 |
 | `DEVICE_TREE_URL` | Device tree address | https://github.com/TeamWin/android_device_asus_I003D |
 | `DEVICE_TREE_BRANCH` | Device branch that you want to use for build (typically corresponds to the manifest branch) | android-12.1 |
